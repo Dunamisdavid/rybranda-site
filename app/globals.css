@@ -1,26 +1,53 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ground: #E9ECF3;      /* ground the white card sits on */
+  --color-brand: #4B006E;
+  --color-bright: #7C2D9E;      /* the accent phrase in headlines */
+  --color-soft: #F5EFFA;
+  --color-gold: #FFBC00;
+  --color-gold-ink: #7A4F00;    /* gold-toned text that passes contrast on white */
+  --color-deep: #1A0726;        /* dark band, cta block, form */
+  --color-ink: #141018;
+  --color-muted: #6B6478;
+  --color-line: #E9E5EE;
+  --color-ok: #1A7F4B;
+  --color-warn: #B4600A;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html { scroll-behavior: smooth; }
+body { background: #fff; color: var(--color-ink); }
+h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
+
+/* hero dot field */
+.dotfield::before {
+  content: ""; position: absolute; inset: -30px 0 0; z-index: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(75,0,110,.19) 1.1px, transparent 0);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(180deg, transparent, #000 20%, #000 70%, transparent);
+}
+.dotfield::after {
+  content: ""; position: absolute; inset: -30px 0 0; z-index: 0;
+  background: radial-gradient(56% 58% at 50% 38%, rgba(255,188,0,.16), transparent 72%);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* diamond texture on the deep bento cards */
+.diamonds {
+  background-image:
+    repeating-linear-gradient( 45deg, rgba(255,255,255,.07) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.07) 0 1px, transparent 1px 34px);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* the UI panel that bleeds off the bottom of a feature column */
+.bleed { mask-image: linear-gradient(180deg, #000 62%, transparent); }
+
+@keyframes slide { to { transform: translateX(-50%) } }
+@keyframes rise  { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
+.rise { animation: rise .8s cubic-bezier(.22,1,.36,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
