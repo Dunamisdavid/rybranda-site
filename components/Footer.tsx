@@ -104,13 +104,7 @@ export default function Footer() {
                     </span>
 
                     <Link href="#top" className="flex items-center">
-                        <Image
-                            src="/rybranda-logo.svg"
-                            alt="Rybranda"
-                            width={1356}
-                            height={388}
-                            className="h-7 w-auto"
-                        />
+                                   <Image src="/rybranda-logo.png" alt="Rybranda" width={1467} height={437} className="h-8 w-auto" />
                     </Link>
 
                     <div className="flex flex-wrap gap-5">

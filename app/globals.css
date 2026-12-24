@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ground: #E9ECF3;      /* ground the white card sits on */
+  --color-ground: #E9ECF3;
   --color-brand: #4B006E;
-  --color-bright: #7C2D9E;      /* the accent phrase in headlines */
+  --color-bright: #7C2D9E;
   --color-soft: #F5EFFA;
   --color-gold: #FFBC00;
-  --color-gold-ink: #7A4F00;    /* gold-toned text that passes contrast on white */
-  --color-deep: #1A0726;        /* dark band, cta block, form */
+  --color-gold-ink: #7A4F00;
+  --color-deep: #1A0726;
   --color-ink: #141018;
   --color-muted: #6B6478;
   --color-line: #E9E5EE;
@@ -34,15 +34,15 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; 
   background: radial-gradient(56% 58% at 50% 38%, rgba(255,188,0,.16), transparent 72%);
 }
 
-/* diamond texture on the deep bento cards */
+/* the service panel that fades off the bottom of its column */
+.bleed { mask-image: linear-gradient(180deg, #000 64%, transparent); }
+
+/* diamond texture on the dark cards */
 .diamonds {
   background-image:
     repeating-linear-gradient( 45deg, rgba(255,255,255,.07) 0 1px, transparent 1px 34px),
     repeating-linear-gradient(-45deg, rgba(255,255,255,.07) 0 1px, transparent 1px 34px);
 }
-
-/* the UI panel that bleeds off the bottom of a feature column */
-.bleed { mask-image: linear-gradient(180deg, #000 62%, transparent); }
 
 @keyframes slide { to { transform: translateX(-50%) } }
 @keyframes rise  { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }

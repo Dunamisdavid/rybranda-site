@@ -104,9 +104,9 @@ export default function Practice() {
                         </h3>
                         <ul className="mt-6 grid gap-5.5">
                             <li className="grid min-w-0 grid-cols-[auto_1fr] gap-3.5">
-                                                <span className="grid h-[34px] w-[34px] flex-none place-items-center rounded-[10px] bg-soft">
-                  <Icon name="clock" className="h-[17px] w-[17px] stroke-brand" />
-                </span>
+                                <span className="grid h-[34px] w-[34px] flex-none place-items-center rounded-[10px] bg-soft">
+                                    <Icon name="clock" className="h-[17px] w-[17px] stroke-brand" />
+                                </span>
                                 <div>
                                     <b className="block text-[15px] font-semibold">Work that runs without being asked</b>
                                     <p className="mt-[7px] text-[13.6px] leading-relaxed text-muted">
@@ -116,9 +116,9 @@ export default function Practice() {
                                 </div>
                             </li>
                             <li className="grid min-w-0 grid-cols-[auto_1fr] gap-3.5">
-                                               <span className="grid h-[34px] w-[34px] flex-none place-items-center rounded-[10px] bg-soft">
-                  <Icon name="shield" className="h-[17px] w-[17px] stroke-brand" />
-                </span>
+                                <span className="grid h-[34px] w-[34px] flex-none place-items-center rounded-[10px] bg-soft">
+                                    <Icon name="shield" className="h-[17px] w-[17px] stroke-brand" />
+                                </span>
                                 <div>
                                     <b className="block text-[15px] font-semibold">Traceable to a person and a time</b>
                                     <p className="mt-[7px] text-[13.6px] leading-relaxed text-muted">

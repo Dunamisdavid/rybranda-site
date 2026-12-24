@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   title: "Rybranda — Technology that moves businesses forward",
   description:
     "Rybranda turns business problems into working systems — websites, operations platforms, WhatsApp automation, AI assistants and custom software for businesses across Nigeria.",
+  icons: { icon: "/rybranda-mark.png", apple: "/rybranda-mark.png" },
 };
 
 export default function RootLayout({
