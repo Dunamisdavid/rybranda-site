@@ -27,7 +27,7 @@ const cardBase =
 
 export default function KeyFeatures() {
   return (
-    <section id="architecture" className="relative overflow-hidden bg-deep text-white">
+    <section id="how-we-build" className="relative overflow-hidden bg-deep text-white">
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.04)_1px,transparent_1px)] bg-[length:56px_56px]" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(46%_50%_at_74%_-6%,rgba(255,188,0,.17),transparent_70%),radial-gradient(44%_48%_at_6%_104%,rgba(140,48,190,.4),transparent_72%)]" />
 

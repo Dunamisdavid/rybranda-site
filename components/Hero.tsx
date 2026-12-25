@@ -10,60 +10,58 @@ const stats: [string, string][] = [
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden">
-      <div className="relative z-10 mx-auto max-w-6xl px-5 pt-12 lg:px-8 lg:pt-[76px]">
-        <p className="inline-flex items-center gap-[7px] rounded-lg bg-soft px-3 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.17em] text-brand">
+    <section id="top" className="bg-white">
+      <div className="mx-auto max-w-6xl px-5 pb-14 pt-14 lg:px-8 lg:pb-[72px] lg:pt-20">
+        <p className="inline-flex items-center gap-2 rounded-lg bg-soft px-3 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.17em] text-brand">
           <svg viewBox="0 0 24 24" className="h-3 w-3 stroke-current" fill="none" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
-            <rect x="3" y="4" width="18" height="14" rx="2" />
-            <path d="M8 20h8" />
+            <path d="m13 2-9 12h7l-2 8 9-12h-7z" />
           </svg>
-          Technology Solutions Company
+          Technology company · Abuja, Nigeria
         </p>
 
-        <h1 className="mt-5 max-w-[15ch] text-[clamp(36px,5.5vw,62px)] leading-[1.1] tracking-[-0.036em]">
+        <h1 className="mt-5 max-w-[16ch] text-[clamp(34px,6.2vw,66px)] leading-[1.06]">
           Technology that moves businesses <span className="text-bright">forward</span>
         </h1>
 
-        <p className="mt-4 max-w-[46ch] text-[15.5px] leading-[1.72] text-muted">
-          We build the software businesses run on — and we build it to work here.
+        <p className="mt-5 max-w-[52ch] text-[17px] leading-relaxed text-muted">
+          We build systems for businesses — and products of our own.
         </p>
 
-        <div className="mt-6 flex flex-wrap gap-2.5">
+        <div className="mt-7 flex flex-wrap items-center gap-3">
           <Link
-            href="#contact"
-            className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-semibold text-white transition hover:brightness-[1.35]"
+            href="/contact"
+            className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-semibold text-white transition hover:bg-bright"
           >
-            Tell us your problem
+            Get a proposal
             <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 stroke-current" fill="none" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h13M13 6l6 6-6 6" />
             </svg>
           </Link>
           <Link
-            href="#services"
-            className="rounded-full border border-line px-6 py-3.5 font-semibold transition hover:border-brand hover:text-brand"
+            href="/work"
+            className="inline-flex items-center rounded-full border border-line px-6 py-3.5 font-semibold transition hover:border-brand"
           >
-            What we do
+            See what we have built
           </Link>
         </div>
 
-        <div className="mt-[30px] flex max-w-[580px] flex-wrap border-t border-line pt-[18px]">
-          {stats.map(([n, label]) => (
-            <div key={label} className="min-w-[112px] flex-1 pr-[18px]">
-              <b className="block text-[22px] font-semibold tabular-nums tracking-[-0.04em] text-brand">{n}</b>
-              <span className="mt-1 block font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted">{label}</span>
+        <div className="mt-11 grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-4">
+          {stats.map(([v, k]) => (
+            <div key={k} className="bg-white px-5 py-4">
+              <p className="text-[25px] font-semibold leading-none tracking-[-0.04em] text-brand">{v}</p>
+              <p className="mt-1.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted">{k}</p>
             </div>
           ))}
         </div>
-      </div>
 
-      <div className="dotfield relative mt-10 pb-12 lg:mt-[52px] lg:pb-20">
-        <div className="relative z-10 mx-auto max-w-6xl px-5 lg:px-8">
+        <div className="dotfield relative mt-10 rounded-[22px] p-3 sm:p-5">
           <SystemPreview />
-          <p className="mx-auto mt-[18px] max-w-[62ch] text-center text-[13px] leading-relaxed text-muted">
-            <b className="font-semibold text-brand">Try it — switch the network off</b> and watch what the
-            system does. Live previews with sample data, not real customer accounts.
-          </p>
         </div>
+
+        <p className="mt-4 text-center text-[12.5px] text-muted">
+          <b className="font-semibold text-brand">Try it — switch the network off</b> and watch what the system does. Live
+          previews with sample data, not real customer accounts.
+        </p>
       </div>
     </section>
   );

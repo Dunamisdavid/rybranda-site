@@ -3,94 +3,106 @@ import SectionHead from "./SectionHead";
 
 const tiles = [
   {
-    role: "Platform · Education",
-    name: "Naija Lingo",
-    body: "A platform for learning Nigerian languages — lessons, audio and practice, built end to end.",
-    stack: ["Full-stack", "Audio", "Deployed"],
-    gradient: "linear-gradient(150deg,#4B006E,#1A0726 72%)",
-    rotate: 35,
+    role: "Client · Organisation",
+    name: "Davidic Generation Church",
+    url: "https://davidicgenerationchurch.com/",
+    d: "Full site build and ongoing management — content, structure and maintenance handled end to end.",
+    stack: ["WordPress", "Managed", "Live"],
+    credit: "",
+    grad: "from-[#4B006E] to-[#2A0540]",
+    rot: 145,
   },
   {
-    role: "Client · Conversational AI",
-    name: "WhatsApp business assistant",
-    body: "A live assistant answering enquiries for a fintech audience on WhatsApp.",
-    stack: ["WhatsApp API", "Node.js", "Live"],
-    gradient: "linear-gradient(150deg,#35004E,#7C2D9E 58%,#220C31)",
-    rotate: 145,
+    role: "Corporate · Technology",
+    name: "ttctech.com",
+    url: "https://ttctech.com",
+    d: "Product lines for BPM and regulatory filing, plus a search-visibility rebuild of the company site.",
+    stack: ["Product pages", "SEO", "Live"],
+    credit: "Work done at TTC Technologies",
+    grad: "from-[#30104A] to-[#1A0726]",
+    rot: 75,
   },
   {
-    role: "Platform · Retail",
-    name: "Wisdom Corner",
-    body: "Catalogue, inventory and sourcing, with a scraper keeping thousands of titles current.",
-    stack: ["Inventory", "Scraper", "Catalogue"],
-    gradient: "linear-gradient(150deg,#1A0726,#4B006E 66%,#7A4F00)",
-    rotate: 255,
-  },
-  {
-    role: "Client · Automation",
-    name: "Bulk document converter",
-    body: "Thousands of CSV rows into formatted Word documents. A day of work becomes one upload.",
-    stack: ["Node.js", "DOCX", "Batch"],
-    gradient: "linear-gradient(150deg,#13071C,#4B006E 72%)",
-    rotate: 75,
+    role: "Client · Non-profit",
+    name: "LIGHTRISE",
+    url: "",
+    d: "Digital presence for a children and community development initiative — identity, structure and site.",
+    stack: ["Web", "Identity"],
+    credit: "",
+    grad: "from-[#3A0B57] to-[#210A31]",
+    rot: 255,
   },
 ];
 
-export default function Work() {
+export default function Work({ limit }: { limit?: number }) {
+  const shown = limit ? tiles.slice(0, limit) : tiles;
+
   return (
-    <section id="work" className="bg-white">
+    <section id="work" className="border-t border-line bg-white">
       <div className="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-[88px]">
         <SectionHead
-          eyebrow="Case studies"
+          eyebrow="Client systems"
           title="Systems already running in production"
-          support="Client work, platform work and our own products."
+          support="Work delivered for clients and organisations. Most sits inside private operations, so these are the ones we can name."
         />
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2">
-          {tiles.map((t) => (
-            <article
-              key={t.name}
-              style={{ background: t.gradient }}
-              className="relative isolate flex min-h-[246px] flex-col justify-end overflow-hidden rounded-[18px] p-6 text-white"
-            >
-              <span
-                aria-hidden
-                className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,.18)_1px,transparent_0)] bg-[length:22px_22px] opacity-[.42]"
-              />
-              <svg aria-hidden viewBox="0 0 100 100" className="absolute -right-[52px] -top-[52px] -z-10 h-52 w-52 opacity-30">
-                <circle
-                  cx="50" cy="50" r="40" fill="none" stroke="#FFBC00" strokeWidth={7}
-                  strokeDasharray="190 760" strokeDashoffset={190}
-                  transform={`rotate(${t.rotate} 50 50)`}
-                />
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {shown.map((t) => {
+            const Card = (
+              <>
+                <svg viewBox="0 0 100 100" aria-hidden className="pointer-events-none absolute -right-8 -top-8 h-44 w-44 opacity-30">
+                  <circle
+                    cx="50" cy="50" r="40" fill="none" stroke="#FFBC00" strokeWidth="7"
+                    strokeDasharray="190 760" strokeDashoffset="190" transform={`rotate(${t.rot} 50 50)`}
+                  />
+                </svg>
+                <p className="relative font-mono text-[9.5px] uppercase tracking-[0.15em] text-gold">{t.role}</p>
+                <h3 className="relative mt-3 text-[19px] leading-snug">{t.name}</h3>
+                <p className="relative mt-2.5 text-[13.5px] leading-relaxed text-white/65">{t.d}</p>
+                {t.credit && (
+                  <p className="relative mt-2.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-white/40">
+                    {t.credit}
+                  </p>
+                )}
+                <div className="relative mt-auto flex flex-wrap gap-1.5 pt-5">
+                  {t.stack.map((s) => (
+                    <span key={s} className="rounded-full border border-white/18 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.1em] text-white/70">
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </>
+            );
+
+            const cls = `relative flex min-h-[270px] flex-col overflow-hidden rounded-[18px] bg-gradient-to-br ${t.grad} p-7 text-white`;
+
+            return t.url ? (
+              <a key={t.name} href={t.url} target="_blank" rel="noreferrer" className={`${cls} transition hover:brightness-110`}>
+                {Card}
+              </a>
+            ) : (
+              <article key={t.name} className={cls}>
+                {Card}
+              </article>
+            );
+          })}
+
+          <article className="flex min-h-[270px] flex-col justify-between rounded-[18px] border border-dashed border-line p-7">
+            <div>
+              <p className="font-mono text-[9.5px] uppercase tracking-[0.15em] text-gold-ink">Not listed</p>
+              <h3 className="mt-3 text-[19px] leading-snug">20+ more, across five sectors</h3>
+              <p className="mt-2.5 text-[13.5px] leading-relaxed text-muted">
+                Company sites, internal tools and platforms we cannot name publicly. We will walk you through the ones
+                closest to your problem, with references.
+              </p>
+            </div>
+            <Link href="/contact" className="mt-5 inline-flex items-center gap-2 font-semibold text-brand hover:underline">
+              Ask for the full list
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 stroke-current" fill="none" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h13M13 6l6 6-6 6" />
               </svg>
-
-              <span className="mb-auto self-start rounded-full border border-white/[.34] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em]">
-                {t.role}
-              </span>
-              <h3 className="mt-4 text-[clamp(18px,2.1vw,23px)]">{t.name}</h3>
-              <p className="mt-2.5 max-w-[46ch] text-[13.4px] leading-relaxed text-white/75">{t.body}</p>
-              <div className="mt-3.5 flex flex-wrap gap-1.5">
-                {t.stack.map((x) => (
-                  <span key={x} className="rounded-full border border-white/[.26] px-2.5 py-[3px] font-mono text-[9.5px] uppercase tracking-wide text-white/85">
-                    {x}
-                  </span>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-[26px] text-center">
-          <Link
-            href="#contact"
-            className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 font-semibold transition hover:border-brand hover:text-brand"
-          >
-            Ask for the full list — 20+ projects
-            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 stroke-current" fill="none" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
-              <path d="M5 12h13M13 6l6 6-6 6" />
-            </svg>
-          </Link>
+            </Link>
+          </article>
         </div>
       </div>
     </section>
