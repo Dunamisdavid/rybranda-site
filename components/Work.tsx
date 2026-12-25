@@ -34,19 +34,21 @@ const tiles = [
   },
 ];
 
-export default function Work({ limit }: { limit?: number }) {
+export default function Work({ limit, bare }: { limit?: number; bare?: boolean }) {
   const shown = limit ? tiles.slice(0, limit) : tiles;
 
   return (
     <section id="work" className="border-t border-line bg-white">
       <div className="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-[88px]">
-        <SectionHead
-          eyebrow="Client systems"
-          title="Systems already running in production"
-          support="Work delivered for clients and organisations. Most sits inside private operations, so these are the ones we can name."
-        />
+        {!bare && (
+          <SectionHead
+            eyebrow="Client systems"
+            title="Systems already running in production"
+            support="Work delivered for clients and organisations. Most sits inside private operations, so these are the ones we can name."
+          />
+        )}
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-3 ${bare ? "" : "mt-12"}`}>
           {shown.map((t) => {
             const Card = (
               <>
@@ -87,8 +89,8 @@ export default function Work({ limit }: { limit?: number }) {
             );
           })}
 
-          <article className="flex min-h-[270px] flex-col justify-between rounded-[18px] border border-dashed border-line p-7">
-            <div>
+          <article className="flex flex-col gap-5 rounded-[18px] border border-dashed border-line p-7 sm:col-span-2 lg:col-span-3 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+            <div className="lg:max-w-[62ch]">
               <p className="font-mono text-[9.5px] uppercase tracking-[0.15em] text-gold-ink">Not listed</p>
               <h3 className="mt-3 text-[19px] leading-snug">20+ more, across five sectors</h3>
               <p className="mt-2.5 text-[13.5px] leading-relaxed text-muted">
@@ -96,7 +98,7 @@ export default function Work({ limit }: { limit?: number }) {
                 closest to your problem, with references.
               </p>
             </div>
-            <Link href="/contact" className="mt-5 inline-flex items-center gap-2 font-semibold text-brand hover:underline">
+            <Link href="/contact" className="inline-flex flex-none items-center gap-2 rounded-full border border-line px-5 py-3 font-semibold text-brand transition hover:border-brand">
               Ask for the full list
               <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 stroke-current" fill="none" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h13M13 6l6 6-6 6" />

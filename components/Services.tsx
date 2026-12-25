@@ -67,12 +67,7 @@ export default function Services() {
   return (
     <section id="services" className="bg-white">
       <div className="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-[88px]">
-        <SectionHead
-          eyebrow="Services"
-          title="Four kinds of system, one way of building them"
-          support="Start with the problem. The technology comes after."
-        />
-
+        
         <div className="mt-13 grid grid-cols-1 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-y-0">
           {services.map((sv, i) => (
             <article
