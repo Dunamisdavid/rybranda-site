@@ -3,14 +3,24 @@ import SectionHead from "./SectionHead";
 
 const tiles = [
   {
+    role: "Client · Ministry group",
+    name: "Catalyst Network International",
+    url: "https://catalysthealthinitiative.com/",
+    d: "Development of three connected sites for one organisation — the main ministry, its health arm running family wellbeing programmes, and its children's network with a global online school.",
+    stack: ["WordPress", "Three sites", "Live"],
+    credit: "",
+    grad: "from-[#4B006E] to-[#2A0540]",
+    rot: 145,
+  },
+  {
     role: "Client · Organisation",
     name: "Davidic Generation Church",
     url: "https://davidicgenerationchurch.com/",
     d: "Full site build and ongoing management — content, structure and maintenance handled end to end.",
     stack: ["WordPress", "Managed", "Live"],
     credit: "",
-    grad: "from-[#4B006E] to-[#2A0540]",
-    rot: 145,
+    grad: "from-[#3A0B57] to-[#210A31]",
+    rot: 255,
   },
   {
     role: "Corporate · Technology",
@@ -29,8 +39,8 @@ const tiles = [
     d: "Digital presence for a children and community development initiative — identity, structure and site.",
     stack: ["Web", "Identity"],
     credit: "",
-    grad: "from-[#3A0B57] to-[#210A31]",
-    rot: 255,
+    grad: "from-[#44115F] to-[#25082F]",
+    rot: 200,
   },
 ];
 
@@ -48,7 +58,7 @@ export default function Work({ limit, bare }: { limit?: number; bare?: boolean }
           />
         )}
 
-        <div className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-3 ${bare ? "" : "mt-12"}`}>
+        <div className={`grid gap-4 sm:grid-cols-2 ${bare ? "" : "mt-12"}`}>
           {shown.map((t) => {
             const Card = (
               <>
@@ -59,7 +69,7 @@ export default function Work({ limit, bare }: { limit?: number; bare?: boolean }
                   />
                 </svg>
                 <p className="relative font-mono text-[9.5px] uppercase tracking-[0.15em] text-gold">{t.role}</p>
-                <h3 className="relative mt-3 text-[19px] leading-snug">{t.name}</h3>
+                <h3 className="relative mt-3 text-[20px] leading-snug">{t.name}</h3>
                 <p className="relative mt-2.5 text-[13.5px] leading-relaxed text-white/65">{t.d}</p>
                 {t.credit && (
                   <p className="relative mt-2.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-white/40">
@@ -89,7 +99,7 @@ export default function Work({ limit, bare }: { limit?: number; bare?: boolean }
             );
           })}
 
-          <article className="flex flex-col gap-5 rounded-[18px] border border-dashed border-line p-7 sm:col-span-2 lg:col-span-3 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+          <article className="flex flex-col gap-5 rounded-[18px] border border-dashed border-line p-7 sm:col-span-2 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
             <div className="lg:max-w-[62ch]">
               <p className="font-mono text-[9.5px] uppercase tracking-[0.15em] text-gold-ink">Not listed</p>
               <h3 className="mt-3 text-[19px] leading-snug">20+ more, across five sectors</h3>
