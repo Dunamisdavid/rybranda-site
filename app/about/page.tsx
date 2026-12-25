@@ -65,6 +65,24 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="border-t border-line bg-deep text-white">
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 sm:grid-cols-2 lg:px-8 lg:py-[88px]">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold">Vision</p>
+            <p className="mt-4 text-[clamp(19px,2.4vw,26px)] leading-[1.35]">
+              A Nigeria where a business of fifteen people runs on software as good as one of fifteen hundred.
+            </p>
+          </div>
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold">Mission</p>
+            <p className="mt-4 text-[clamp(19px,2.4vw,26px)] leading-[1.35]">
+              To build intelligent systems for businesses, develop the people who build them, and turn what repeats into
+              products we own.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className="border-t border-line bg-white">
         <div className="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-[88px]">
           <SectionHead eyebrow="How we work" title="Four things we hold to" />

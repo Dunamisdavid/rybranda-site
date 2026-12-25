@@ -41,7 +41,7 @@ export default function AiPage() {
       <PageHero
         eyebrow="AI & automation"
         title={<>Where AI actually <span className="text-bright">pays</span></>}
-        lede="Most AI shown to Nigerian businesses is a chat window bolted onto a website. What pays for itself is narrower: the task a person repeats forty times a day, automated against your own data, with a human in the loop where being wrong is expensive."
+        lede="Most AI sold to Nigerian businesses is a subscription and a login. You still have to pick a model, manage the keys, wire it to your data and notice when it is wrong. We do that part — you get a working system and one monthly invoice, with the usage cap agreed in advance."
       />
 
       <section className="bg-white">

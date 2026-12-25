@@ -40,12 +40,7 @@ export default function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2.5 lg:ml-0">
-          <Link
-            href="/work"
-            className="hidden rounded-full border border-line px-4 py-2.5 text-[13.5px] font-semibold transition hover:border-brand sm:inline-flex"
-          >
-            Our work
-          </Link>
+      
           <Link
             href="/contact"
             className="rounded-full bg-brand px-4 py-2.5 text-[13.5px] font-semibold text-white transition hover:bg-bright"
