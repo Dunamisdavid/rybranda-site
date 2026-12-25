@@ -1,21 +1,28 @@
-const stack = ["TypeScript", "Next.js", "Node.js", "PostgreSQL", "WhatsApp Business API",
-               "ASP.NET Core", "Redis", "Vercel", "Docker", "SQL Server"];
+const stack = [
+  "TypeScript",
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "WhatsApp Business API",
+  "ASP.NET Core",
+  "Redis",
+  "Vercel",
+  "Docker",
+  "SQL Server",
+];
 
 export default function BuiltWith() {
   return (
-    <section className="overflow-hidden border-y border-line">
+    <section className="border-y border-line bg-white">
       <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-5 lg:px-8">
-        <span className="flex-none font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-          Built with
-        </span>
-        {/* duplicated list + translateX(-50%) keyframe gives a seamless loop */}
-        <div className="marq min-w-0 flex-1 overflow-hidden">
-          <ul className="flex w-max gap-9 [animation:slide_30s_linear_infinite] hover:[animation-play-state:paused]">
+        <span className="flex-none font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted">Built with</span>
+
+        <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
+          <ul className="flex w-max animate-[slide_34s_linear_infinite] items-center gap-8 motion-reduce:animate-none">
             {[...stack, ...stack].map((s, i) => (
-              <li key={i} className="flex items-center gap-2.5 whitespace-nowrap text-[15.5px]
-                                     font-semibold tracking-[-0.018em] text-muted
-                                     after:block after:h-[5px] after:w-[5px] after:rotate-45 after:bg-gold">
+              <li key={i} className="flex flex-none items-center gap-8 text-[14.5px] font-medium text-ink/80">
                 {s}
+                <span className="h-1 w-1 flex-none rounded-full bg-gold" aria-hidden />
               </li>
             ))}
           </ul>

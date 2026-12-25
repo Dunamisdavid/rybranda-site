@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function CtaBand() {
   return (
     <section className="bg-white">
-      <div className="mx-auto max-w-6xl px-5 pb-16 lg:px-8 lg:pb-[88px]">
+      <div className="mx-auto max-w-6xl px-5 pb-16 pt-16 lg:px-8 lg:pb-[88px] lg:pt-[88px]">
         <div className="relative overflow-hidden rounded-[22px] bg-deep px-6 py-16 text-center text-white lg:py-[86px]">
           <span
             aria-hidden
