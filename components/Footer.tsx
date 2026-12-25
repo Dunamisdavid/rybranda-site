@@ -22,10 +22,11 @@ const groups: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/services#faq", label: "FAQs" },
     ],
   },
-  {
+    {
     title: "Company",
     links: [
       { href: "/about", label: "About Rybranda" },
+      { href: "/talent", label: "Talent & innovation" },
       { href: "/contact", label: "Contact" },
     ],
   },

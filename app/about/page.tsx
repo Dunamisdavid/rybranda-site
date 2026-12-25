@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import SectionHead from "@/components/SectionHead";
 import CtaBand from "@/components/CtaBand";
+import Talent from "@/components/Talent";
 
 export const metadata: Metadata = {
     title: "About — Rybranda",
@@ -97,6 +98,8 @@ export default function AboutPage() {
                     </div>
                 </div>
             </section>
+
+            <Talent />
 
             <CtaBand />
         </>

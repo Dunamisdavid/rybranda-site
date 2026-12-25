@@ -6,10 +6,11 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const nav = [
-  { href: "/services", label: "Services" },
+  { href: "/services", label: "Solutions" },
   { href: "/ai", label: "AI" },
   { href: "/work", label: "Work" },
   { href: "/products", label: "Products" },
+  { href: "/talent", label: "Talent" },
   { href: "/about", label: "About" },
 ];
 
