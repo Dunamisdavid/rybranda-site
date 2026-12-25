@@ -7,24 +7,24 @@ import Faq from "@/components/Faq";
 import CtaBand from "@/components/CtaBand";
 
 export const metadata: Metadata = {
-  title: "Services — Rybranda",
-  description:
-    "Operations systems, conversational AI, automation and web applications. Fixed scope, fixed price, built to keep working on unreliable networks.",
+    title: "Services — Rybranda",
+    description:
+        "Operations systems, conversational AI, automation and web applications. Fixed scope, fixed price, built to keep working on unreliable networks.",
 };
 
 export default function ServicesPage() {
-  return (
-    <>
-      <PageHero
-        eyebrow="Services"
-        title={<>Four kinds of system, one way of <span className="text-bright">building them</span></>}
-        lede="Start with the problem. The technology comes after. Every engagement ends with something written down — a scope, a price and a recommendation you can act on even if you never hire us."
-      />
-      <Services />
-      <KeyFeatures />
-      <Engagement />
-      <Faq />
-      <CtaBand />
-    </>
-  );
+    return (
+        <>
+            <PageHero
+                eyebrow="Services"
+                title={<>Built around the problem, not the <span className="text-bright">technology</span></>}
+                lede="Start with the problem. The technology comes after. Every engagement ends with something written down — a scope, a price and a recommendation you can act on even if you never hire us."
+            />
+            <Services />
+            <KeyFeatures />
+            <Engagement />
+            <Faq />
+            <CtaBand />
+        </>
+    );
 }
